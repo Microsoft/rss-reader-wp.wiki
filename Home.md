@@ -13,13 +13,13 @@ On the feed screen the user sees RSS item titles and timestamps. The user can fi
 
 Tapping an RSS item on the feed screen takes the user to the item screen, which displays the article heading, text, and the first image in the article (if any). In the application bar, there is also a button to launch the link to the original article in the platform browser.
 
-[[Image(WP7_rss_app.png)]]
+![Design](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/WP7_rss_app.png)
 
 ### Implementation approach ###
 
 #### The data model ####
 
-The data model consists of a class named RSSCache, which has an !ObservableCollection that contains instances of the RSSPage class, which in turn contains a list of RSSFeeds. An RSSFeed contains a list of RSSItems. The RSSCache class can be used in XAML as it is listed in the Application.Resources block of App.xaml:
+The data model consists of a class named RSSCache, which has an `ObservableCollection` that contains instances of the RSSPage class, which in turn contains a list of RSSFeeds. An RSSFeed contains a list of RSSItems. The RSSCache class can be used in XAML as it is listed in the Application.Resources block of App.xaml:
 
 ```xml
 <Application.Resources>
@@ -27,7 +27,7 @@ The data model consists of a class named RSSCache, which has an !ObservableColle
 </Application.Resources>
 ```
 
-After this, an instance of RSSCache can be referenced as RSSPagesDataSource. The cache is used in !MainPano.xaml's Grid named !LayoutRoot like this:
+After this, an instance of RSSCache can be referenced as RSSPagesDataSource. The cache is used in `MainPano.xaml`'s Grid named `LayoutRoot` like this:
 
 ```xml
 <controls:PanoramaItem DataContext="{Binding Source={StaticResource RSSPagesDataSource}, Path=FirstPage}">
@@ -41,12 +41,13 @@ After this, an instance of RSSCache can be referenced as RSSPagesDataSource. The
 </controls:PanoramaItem>
 ```
 
-Thus the !FirstPage property of RSSPagesDataSource is the !DataContext of everything in that particular !PanoramaItem, and is referenced in the panorama item header and content.
+Thus the `FirstPage` property of `RSSPagesDataSource` is the `DataContext` of everything in that particular `PanoramaItem`, and is referenced in the panorama item header and content.
 
 #### Tombstoning ####
 
-The application automatically persists its RSSCache to disk when it is killed. The application is killed when, for instance, the user exits the application, the user taps the 'View in browser' button in item view, or there's an incoming call. 
-RSSCache has methods Load() and Save() to handle the persisting. The application writes its state to the !IsolatedStorage using !DataContractSerializer, which produces XML files from the data model. The classes that are persisted to the disk must have [!DataContract] right before the class name, and the properties that are to be stored must have [!DataMember] right before them. See RSSItem.cs for examples. !IsReference = True is defined in some classes to preserve object references when persisting the objects.
+The application automatically persists its RSSCache to disk when it is killed. The application is killed when, for instance, the user exits the application, the user taps the 'View in browser' button in item view, or there's an incoming call.
+
+`RSSCache` has methods `Load()` and `Save()` to handle the persisting. The application writes its state to the `IsolatedStorage` using `DataContractSerializer`, which produces XML files from the data model. The classes that are persisted to the disk must have `[DataContract]` right before the class name, and the properties that are to be stored must have `[DataMember]` right before them. See `RSSItem.cs` for examples. `IsReference = True` is defined in some classes to preserve object references when persisting the objects.
 
 ```c#
 public static RSSCache Load()
@@ -91,14 +92,13 @@ public void Save()
 
 #### ObservableCollection and CollectionViewSource ####
 
-The application utilises !ObservableCollections and !CollectionViewSources in multiple places to ease the updating of the UI. Whenever an !ObservableCollection changes, the UI element it is attached to changes automatically, so this is ideal for, for instance, loading the feed images on the fly. The default RSS icons are shown first, and as the actual feed images are downloaded, they are shown as well.
-!CollectionViewSource can be used to filter a Collection easily. This is used, for instance, in the filter items screen. !CollectionViewSource's View property has a Filter property into which the filtering rules can be defined. In the !SearchPage.xaml.cs case, the filter just checks if an RSSItem's title contains the text the user has entered into the search field.
+The application utilises `ObservableCollections` and `CollectionViewSources` in multiple places to ease the updating of the UI. Whenever an `ObservableCollection` changes, the UI element it is attached to changes automatically, so this is ideal for, for instance, loading the feed images on the fly. The default RSS icons are shown first, and as the actual feed images are downloaded, they are shown as well.
+`CollectionViewSource` can be used to filter a Collection easily. This is used, for instance, in the filter items screen. `CollectionViewSource`'s `View` property has a `Filter` property into which the filtering rules can be defined. In the `SearchPage.xaml.cs` case, the filter just checks if an RSSItem's title contains the text the user has entered into the search field.
 
 #### Handling the RSS feeds ####
 
-The RSSFeeds are read asynchronously in RSSService.cs's GetRSSItems method. The method first looks into the application's cache to see if the feed was recently fetched, and if it wasn't, a !WebClient is created.
-An event handler is attached to the !WebClient's !OpenReadCompleted event, which triggers after the feed is fetched from the internet. This event handler builds the RSSItems from the XML using !SyndicationFeed and !SyndicationItem classes that are part of .NET. The items are looped through and an RSSItem is created from each !SyndicationItem. After successful fetching of the feed, the method calls the onGetRSSItemsCompleted callback method that was passed into GetRSSItems as a parameter.
-After attaching the event handler, the web request is launched by calling the !OpenReadAsync method of the !WebClient.
+The RSSFeeds are read asynchronously in `RSSService.cs`'s `GetRSSItems` method. The method first looks into the application's cache to see if the feed was recently fetched, and if it wasn't, a `WebClient` is created.
+An event handler is attached to the `WebClient`'s `OpenReadCompleted` event, which triggers after the feed is fetched from the internet. This event handler builds the RSSItems from the XML using `SyndicationFeed` and `SyndicationItem` classes that are part of .NET. The items are looped through and an `RSSItem` is created from each `SyndicationItem`. After successful fetching of the feed, the method calls the `onGetRSSItemsCompleted` callback method that was passed into `GetRSSItems` as a parameter. After attaching the event handler, the web request is launched by calling the `OpenReadAsync` method of the `WebClient`.
 
 ```c#
 List<RSSItem> rssItems = new List<RSSItem>();
@@ -169,8 +169,8 @@ private static List<RSSPage> ParseOPML(Stream stream)
 
 ## Upgrading RSS Reader to Windows Phone 8 ##
 
-While testing for compatibility with WP8 it was found out that the implementation did not work after upgrading the project to Windows Phone 8.0. It seems that there is some kind of a bug in the Panorama control in WP8, causing problems if !PanoramaItems are created dynamically using !ItemsSource property.  For example the Panorama's !SelectedIndex does not work while using !ItemsSource and also, when navigating back to the panorama from feed pivot, it always resets back to the first !PanoramaItem, not the one which was visible when navigating deeper. This issue has been reported to https://connect.microsoft.com/VisualStudio/feedback/details/772715/wp8-panorama-using-itemssource-does-not-keep-track-of-selectedindex and http://social.msdn.microsoft.com/Forums/en-US/silverlightbugs/thread/a654447c-94b9-47e0-a360-62554258b7bb.
+While testing for compatibility with WP8 it was found out that the implementation did not work after upgrading the project to Windows Phone 8.0. It seems that there is some kind of a bug in the Panorama control in WP8, causing problems if `PanoramaItem`s are created dynamically using `ItemsSource` property. For example the Panorama's `SelectedIndex` does not work while using `ItemsSource` and also, when navigating back to the panorama from feed pivot, it always resets back to the first `PanoramaItem`, not the one which was visible when navigating deeper. This issue has been reported to https://connect.microsoft.com/VisualStudio/feedback/details/772715/wp8-panorama-using-itemssource-does-not-keep-track-of-selectedindex and http://social.msdn.microsoft.com/Forums/en-US/silverlightbugs/thread/a654447c-94b9-47e0-a360-62554258b7bb.
 
-For this reason, there are now four explicitly defined !PanoramaItems in the main panorama (News, Leisure, Sports, and Tech), and there is a !DataMember in RSSCache for retrieving title and contents for each of the four items.
+For this reason, there are now four explicitly defined `PanoramaItem`s in the main panorama (News, Leisure, Sports, and Tech), and there is a `DataMember` in `RSSCache` for retrieving title and contents for each of the four items.
 
 
