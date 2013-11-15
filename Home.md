@@ -3,7 +3,6 @@
 RSS Reader Silverlight is a Windows Phone port of [QML RSS Reader](https://github.com/nokia-developer/rss-reader-qt). See the porting notes [here](https://github.com/nokia-developer/rss-reader-wp/wiki/Porting).
 
 ![Main screen](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/screenshots/small_main_screen_newbg.jpg)&nbsp;
-![Feed screen](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/screenshots/feed_screen.jpg)&nbsp;
 ![Item screen](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/screenshots/item_screen.jpg)
 
 ## RSS Reader implementation
