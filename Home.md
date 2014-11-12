@@ -1,9 +1,9 @@
 ## Background
 
-RSS Reader Silverlight is a Windows Phone port of [QML RSS Reader](https://github.com/nokia-developer/rss-reader-qt). See the porting notes [here](https://github.com/nokia-developer/rss-reader-wp/wiki/Porting).
+RSS Reader Silverlight is a Windows Phone port of [QML RSS Reader](https://github.com/nokia-developer/rss-reader-qt). See the porting notes [here](https://github.com/Microsoft/rss-reader-wp/wiki/Porting).
 
-![Main screen](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/screenshots/small_main_screen_newbg.jpg)&nbsp;
-![Item screen](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/screenshots/item_screen.jpg)
+![Main screen](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/screenshots/small_main_screen_newbg.jpg)&nbsp;
+![Item screen](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/screenshots/item_screen.jpg)
 
 ## RSS Reader implementation
 
@@ -16,7 +16,7 @@ On the feed screen the user sees RSS item titles and timestamps. The user can fi
 
 Tapping an RSS item on the feed screen takes the user to the item screen, which displays the article heading, text, and the first image in the article (if any). In the application bar, there is also a button to launch the link to the original article in the platform browser.
 
-![Design](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/WP7_rss_app.png)
+![Design](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/WP7_rss_app.png)
 
 ### Implementation approach ###
 
