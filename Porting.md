@@ -22,13 +22,13 @@ To maintain the platform feel, both QML and Windows Phone versions use platform 
 
 On the main screen, the biggest difference between the two versions is the direction of the UI - in the QML version the categories are stacked vertically in an accordion control, and in the Windows Phone version the categories are horizontally next to each other in a Panorama control. In the Windows Phone version the user can access the Manage Category screen by tapping the cogwheel, and as in the QML version, the currently visible star opens the Manage Category page for the currently visible category. Like in the QML version, in the Windows Phone application there is no dedicated Quit button anywhere - instead, the application in Windows Phone quits when the user presses the HW Back button on the first screen of the application; just as the QML application quits when the user presses the Back button in the Toolbar on the first screen. If the user presses the Windows HW button, the application is tombstoned to the background and can be reached again by using the Back button.
 
-![Comparing the feed screens](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/porting/comparison_rss_feed.2.png)
+![Comparing the feed screens](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/porting/comparison_rss_feed.2.png)
 
 *Image 2. Comparing the feed screens.*
 
 The feed screens are mostly similar. The biggest difference is in the search functionality, as the QML version does the search in the feed screen and the Windows Phone version has a dedicated search screen, as explained above in 'Porting the design'.
 
-![Comparing the item screens](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/porting/comparison_rss_details.png)
+![Comparing the item screens](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/porting/comparison_rss_details.png)
 
 *Image 3. Comparing the item screens.*
 
