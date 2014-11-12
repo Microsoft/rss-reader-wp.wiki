@@ -16,7 +16,7 @@ Contrary to the QML version of RSS Reader, the Windows Phone version needs to pe
 
 To maintain the platform feel, both QML and Windows Phone versions use platform components for the navigation (Qt Quick Toolbar vs. device HW keys), Dialogs, Buttons, and so on. This is also a usability issue, as within the same platform the user expects application closing, navigation, and other basic tasks to happen the same way in all the applications. In addition to platform components, the QML version uses a custom accordion list component. Please refer to the section 'Porting the design' to find out the reasoning behind choosing the components.
 
-![Comparing the main screens](https://raw.github.com/nokia-developer/rss-reader-wp/master/doc/porting/comparison_rss_main.2.png)
+![Comparing the main screens](https://raw.github.com/Microsoft/rss-reader-wp/master/doc/porting/comparison_rss_main.2.png)
 
 *Image 1. Comparing the main screens.*
 
